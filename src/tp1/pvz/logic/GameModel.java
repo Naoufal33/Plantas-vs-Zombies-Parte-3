@@ -31,4 +31,6 @@ public interface GameModel {
 	
 	int getRecord();
 	Level getLevel(); 
+	
+	boolean isSunCaughtThisCycle();
 }

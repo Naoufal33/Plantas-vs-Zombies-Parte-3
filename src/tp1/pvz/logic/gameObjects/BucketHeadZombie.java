@@ -10,22 +10,12 @@ public class BucketHeadZombie extends Zombie {
 	private static final int INITIAL_HEALTH = 8;
 	
 	public BucketHeadZombie(Position position, GameWorld game) {
-		super(position, game, INITIAL_HEALTH, MOVE_EVERY_CYCLES); 
+		super(position, game, INITIAL_HEALTH, MOVE_EVERY_CYCLES,
+				Messages.BUCKET_HEAD_ZOMBIE_NAME, Messages.BUCKET_HEAD_ZOMBIE_SYMBOL);
 	}
 	public BucketHeadZombie() {
 		this(null, null); 
 	}
-
-	@Override
-	public String getName() {
-		return Messages.BUCKET_HEAD_ZOMBIE_NAME; 
-	}
-
-	@Override
-	public String getSymbol() {
-		return Messages.BUCKET_HEAD_ZOMBIE_SYMBOL; 
-	}
-
 	@Override
 	public Zombie create(Position pos, GameWorld game) {
 		return new BucketHeadZombie(pos, game); 

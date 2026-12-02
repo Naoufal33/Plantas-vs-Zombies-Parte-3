@@ -45,6 +45,7 @@ public class CatchCommand extends Command {
 
 	@Override
 	public void execute(GameModel model, GameView view) throws CommandExecuteException {
+		if(model.isSunCaughtThisCycle()) throw new NotCatchablePositionException(Messages.ALREADY_CAUGHT_SUN); 
 	    Position pos = new Position(row, col);
 	    if (!model.catchSun(pos)) {
 	        throw new NotCatchablePositionException(String.format(Messages.NO_CATCHABLE_IN_POSITION, col, row));

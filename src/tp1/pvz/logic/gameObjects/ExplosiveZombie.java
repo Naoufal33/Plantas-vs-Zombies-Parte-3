@@ -12,21 +12,12 @@ public class ExplosiveZombie extends Zombie {
 	private static final int EXPLOSION_DAMAGE = 3; 
 
 	public ExplosiveZombie(Position position, GameWorld game) {
-		super(position, game, INITIAL_HEALTH, MOVE_EVERY_CYCLES);
+		super(position, game, INITIAL_HEALTH, MOVE_EVERY_CYCLES,
+				Messages.EXPLOSIVE_ZOMBIE_NAME, Messages.EXPLOSIVE_ZOMBIE_SYMBOL);
 	}
 
 	public ExplosiveZombie() {
 		this(null, null); 
-	}
-
-	@Override
-	public String getName() {
-		return Messages.EXPLOSIVE_ZOMBIE_NAME;
-	}
-
-	@Override
-	public String getSymbol() {
-		return Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
 	}
 
 	@Override

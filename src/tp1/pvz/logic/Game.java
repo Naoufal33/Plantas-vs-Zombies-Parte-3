@@ -147,6 +147,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		}
 		return 0;
 	}
+	
+	@Override
+	public boolean isSunCaughtThisCycle() {
+	    return this.sunCaughtThisCycle;
+	}
 
 	@Override
 	public GameItem getGameItemInPosition(Position position) {
@@ -186,7 +191,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	public void addZombie(Zombie z) {
 		this.objects.add(z);
-
+		this.zombiesManager.zombieAdded();
 	}
 
 	@Override
@@ -213,7 +218,9 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	public void addZombie(String zombieName, Position pos) {
 		if(isValidZombie(zombieName)) {
 			Zombie z = ZombieFactory.spawnZombie(zombieName, this, pos); 
-			if(z!= null) this.objects.add(z);
+			if (z != null) {
+				addZombie(z);
+			}
 		}
 	}
 

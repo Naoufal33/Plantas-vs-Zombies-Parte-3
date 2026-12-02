@@ -11,17 +11,13 @@ public class Peashooter extends Plant {
 	private static final int INITIAL_HEALTH = 3;
 
 	public Peashooter(Position position, GameWorld game) {
-		super(game, position, INITIAL_HEALTH);
+		super(game, position, INITIAL_HEALTH, Messages.PEASHOOTER_NAME, Messages.PEASHOOTER_SYMBOL,
+				Messages.PEASHOOTER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 	}
 
 	public Peashooter() {
-		super(null, null, 0);
-	}
-
-
-	@Override
-	public String getDescription() {
-		return String.format(Messages.PEASHOOTER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+		super(null, null, 0, Messages.PEASHOOTER_NAME, Messages.PEASHOOTER_SYMBOL,
+				Messages.PEASHOOTER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 	}
 
 	@Override
@@ -40,21 +36,6 @@ public class Peashooter extends Plant {
 
 			c++;
 		}
-	}
-
-	@Override
-	public int getCost() {
-		return COST;
-	}
-
-	@Override
-	public String getName() {
-		return Messages.PEASHOOTER_NAME;
-	}
-
-	@Override
-	public String getSymbol() {
-		return Messages.PEASHOOTER_SYMBOL;
 	}
 
 	public static String shortName() {

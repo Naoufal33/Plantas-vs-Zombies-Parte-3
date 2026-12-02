@@ -9,16 +9,15 @@ public abstract class GameObject implements GameItem {
 	protected Position position;
 	protected int health;
 	protected GameWorld game;
+	private final String name;
+	private final String symbol;
 
-	public GameObject(GameWorld game, Position pos) {
-		this.game = game;
-		this.position = pos;
-	}
-
-	public GameObject(GameWorld game, Position pos, int health) {
+	protected GameObject(GameWorld game, Position pos, int health, String name, String symbol) {
 		this.game = game;
 		this.position = pos;
 		this.health = health;
+		this.name = name;
+		this.symbol = symbol;
 	}
 
 	@Override
@@ -55,11 +54,13 @@ public abstract class GameObject implements GameItem {
 
 	public abstract void update();
 
-	public abstract String getName();
+	public String getName() {
+		return this.name;
+	}
 
-	public abstract String getDescription();
-
-	public abstract String getSymbol();
+	public String getSymbol() {
+		return this.symbol;
+	}
 
 	public void onEnter() {
 	}

@@ -10,10 +10,10 @@ public class ExplosionAction implements GameAction {
 	private int damage;
 	private boolean attacksZombie;
 
-	private static final int SIZE = 9;
+	private static final int SIZE = 8;
 
-	private static final int[] COL = { -1, 0, 1, -1, 0, 1, -1, 0, 1 };
-	private static final int[] ROW = { -1, -1, -1, 0, 0, 0, 1, 1, 1 };
+	private static final int[] COL = { -1, 0, 1, -1, 1, -1, 0, 1 };
+	private static final int[] ROW = { -1, -1, -1, 0, 0, 1, 1, 1 };
 
 	public ExplosionAction(Position position, int damage, boolean attacksZombie) {
 		this.pos = position;

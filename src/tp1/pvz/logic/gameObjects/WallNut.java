@@ -11,17 +11,13 @@ public class WallNut extends Plant {
 	private static final int INITIAL_HEALTH = 10;
 
 	public WallNut(GameWorld game, Position pos) {
-		super(game, pos,INITIAL_HEALTH);
-		
+		super(game, pos, INITIAL_HEALTH, Messages.WALL_NUT_NAME, Messages.WALL_NUT_SYMBOL,
+				Messages.WALL_NUT_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 	}
 
 	public WallNut() {
-		super(null, null, 0); 
-	}
-
-	@Override
-	public int getCost() {
-		return COST; 
+		super(null, null, 0, Messages.WALL_NUT_NAME, Messages.WALL_NUT_SYMBOL,
+				Messages.WALL_NUT_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 	}
 
 	@Override
@@ -31,22 +27,6 @@ public class WallNut extends Plant {
 
 	@Override
 	public void update() {
-	}
-
-	@Override
-	public String getName() {
-		return Messages.WALL_NUT_NAME; 
-	}
-
-	@Override
-	public String getDescription() {
-		return String.format(Messages.WALL_NUT_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH); 
-	}
-
-
-	@Override
-	public String getSymbol() {
-		return Messages.WALL_NUT_SYMBOL; 
 	}
 
 }

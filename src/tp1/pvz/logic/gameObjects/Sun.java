@@ -10,11 +10,11 @@ public class Sun extends GameObject {
 	private static final int SUNCOINS_VALUE = 10; 
 
 	public Sun(GameWorld game, Position pos) {
-		super(game, pos, INITIAL_HEALTH);
+		super(game, pos, INITIAL_HEALTH, Messages.SUN_NAME, Messages.SUN_SYMBOL);
 	}
 	
 	public Sun() {
-		super(null, null); 
+		super(null, null, 0, Messages.SUN_NAME, Messages.SUN_SYMBOL);
 	}
 
 	@Override
@@ -22,20 +22,6 @@ public class Sun extends GameObject {
 		receiveDamage(1);  
 	}
 
-	@Override
-	public String getName() {
-		return Messages.SUN_NAME; 
-	}
-
-	@Override
-	public String getDescription() {
-		return Messages.SUN_DESCRIPTION; 
-	}
-
-	@Override
-	public String getSymbol() {
-		return Messages.SUN_SYMBOL; 
-	}
 	@Override
 	public int catchSun() {
 		this.health = 0; 

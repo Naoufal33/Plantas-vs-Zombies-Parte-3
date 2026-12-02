@@ -14,7 +14,8 @@ public class CherryBomb extends Plant {
 	private int cyclesUntilExplosion;
 
 	public CherryBomb(GameWorld game, Position pos) {
-		super(game, pos, INITIAL_HEALTH);
+		super(game, pos, INITIAL_HEALTH, Messages.CHERRY_BOMB_NAME, Messages.CHERRY_BOMB_SYMBOL,
+				Messages.CHERRY_BOMB_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 		this.cyclesUntilExplosion = 2;
 	}
 
@@ -23,12 +24,8 @@ public class CherryBomb extends Plant {
 	}
 
 	public CherryBomb() {
-		super(null, null, 0);
-	}
-
-	@Override
-	public int getCost() {
-		return COST;
+		super(null, null, 0, Messages.CHERRY_BOMB_NAME, Messages.CHERRY_BOMB_SYMBOL,
+				Messages.CHERRY_BOMB_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 	}
 
 	@Override
@@ -53,18 +50,8 @@ public class CherryBomb extends Plant {
 	}
 
 	@Override
-	public String getName() {
-		return Messages.CHERRY_BOMB_NAME;
-	}
-
-	@Override
-	public String getDescription() {
-		return String.format(Messages.CHERRY_BOMB_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
-	}
-
-	@Override
 	public String getSymbol() {
-		return cyclesUntilExplosion == 0 ? "C" : Messages.CHERRY_BOMB_SYMBOL;
+		return cyclesUntilExplosion == 0 ? "C" : super.getSymbol();
 	}
 
 }

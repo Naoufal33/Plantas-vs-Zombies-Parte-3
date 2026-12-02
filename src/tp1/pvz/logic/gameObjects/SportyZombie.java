@@ -10,25 +10,17 @@ public class SportyZombie extends Zombie {
 	private static final int INITIAL_HEALTH = 2;
 	
 	public SportyZombie(Position position, GameWorld game) {
-		super(position, game, INITIAL_HEALTH, MOVE_EVERY_CYCLES); 
+		super(position, game, INITIAL_HEALTH, MOVE_EVERY_CYCLES,
+				Messages.SPORTY_ZOMBIE_NAME, Messages.SPORTY_ZOMBIE_SYMBOL);
 	}
 	public SportyZombie() {
 		this(null, null); 
 	}
 
 	@Override
-	public String getName() {
-		return Messages.SPORTY_ZOMBIE_NAME; 
-	}
-
-	@Override
-	public String getSymbol() {
-		return Messages.SPORTY_ZOMBIE_SYMBOL; 
-	}
-
-	@Override
 	public Zombie create(Position pos, GameWorld game) {
 		return new SportyZombie(pos, game); 
 	}
+	
 
 }

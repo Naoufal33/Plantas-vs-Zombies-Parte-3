@@ -16,18 +16,15 @@ public class Sunflower extends Plant {
 	private boolean justPlanted;
 
 	public Sunflower(Position position, GameWorld game) {
-		super(game, position, INITIAL_HEALTH);
+		super(game, position, INITIAL_HEALTH, Messages.SUNFLOWER_NAME, Messages.SUNFLOWER_SYMBOL,
+				Messages.SUNFLOWER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 		this.cyclesSinceLastCoinGeneration = 0;
 		this.justPlanted = true;
 	}
 
 	public Sunflower() {
-		super(null, null, 0);
-	}
-
-	@Override
-	public String getDescription() {
-		return String.format(Messages.SUNFLOWER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+		super(null, null, 0, Messages.SUNFLOWER_NAME, Messages.SUNFLOWER_SYMBOL,
+				Messages.SUNFLOWER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
 	}
 
 	@Override
@@ -41,21 +38,6 @@ public class Sunflower extends Plant {
 			game.addSun();
 			cyclesSinceLastCoinGeneration = 0;
 		}
-	}
-
-	@Override
-	public int getCost() {
-		return COST;
-	}
-
-	@Override
-	public String getName() {
-		return Messages.SUNFLOWER_NAME;
-	}
-
-	@Override
-	public String getSymbol() {
-		return Messages.SUNFLOWER_SYMBOL;
 	}
 
 	public static String shortName() {

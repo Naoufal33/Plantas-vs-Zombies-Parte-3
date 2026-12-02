@@ -77,7 +77,6 @@ public class ZombiesManager {
 			Zombie z = ZombieFactory.spawnZombie(type, game, zombiePosition);
 			game.addZombie(z);
 			this.remainingZombies--;
-			this.zombiesAlived++;
 		}
 		return canAdd;
 	}
@@ -92,6 +91,10 @@ public class ZombiesManager {
 
 	public boolean allZombiesWereKilled() {
 		return this.remainingZombies == 0 && this.zombiesAlived == 0;
+	}
+
+	void zombieAdded() {
+		this.zombiesAlived++;
 	}
 
 	public void zombieDead() {

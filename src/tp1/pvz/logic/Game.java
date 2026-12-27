@@ -16,9 +16,7 @@ import tp1.pvz.logic.record.RecordsManager;
 
 public class Game implements GameStatus, GameWorld, GameModel {
 
-	public static int NUM_ROWS = 4;
-	public static int NUM_COLS = 8;
-	public static int INITIAL_COINS = 50;
+	private static final int INITIAL_COINS = 50;
 	private int cycles;
 	private int coins;
 	private Long longSeed;
@@ -237,14 +235,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		if (sunCaughtThisCycle) {
 			return false;
 		}
-		int caughtCoins = this.objects.catchSuns(pos);
-		if (caughtCoins > 0) {
-			this.coins += caughtCoins;
-			this.caughtSuns += caughtCoins / 10;
-			this.sunCaughtThisCycle = true;
-			return true;
-		}
-		return false;
+		return this.objects.catchObject(pos);
 	}
 
 	@Override
@@ -252,11 +243,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		this.actions.addLast(gameAction);
 	}
 	
-	public boolean arePendingActions() {
+	private boolean arePendingActions() {
 		return !this.actions.isEmpty(); 
 	} 
 	
-	public void executePendingActions() {
+	private void executePendingActions() {
 		while(!this.actions.isEmpty()) {
 			GameAction action = actions.removeFirst(); 
 			action.execute(this);
@@ -307,5 +298,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	@Override
 	public Level getLevel() {
 		return this.level; 
+	}
+
+	@Override 
+	public void sunCaught(int coins) {
+		this.coins += coins; 
+		this.caughtSuns++; 
+		this.sunCaughtThisCycle = true;
 	}
 }

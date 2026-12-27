@@ -7,7 +7,7 @@ import tp1.pvz.view.Messages;
 
 public class CherryBomb extends Plant {
 
-	public static final int COST = 50;
+	private static final int COST = 50;
 	private static final int DAMAGE = 10;
 	private static final int INITIAL_HEALTH = 2;
 
@@ -44,8 +44,8 @@ public class CherryBomb extends Plant {
 		}
 	}
 
-	public void explode() {
-		this.health = 0;
+	private void explode() {
+		this.kill(); 
 		game.pushAction(new ExplosionAction(position, DAMAGE, true));
 	}
 

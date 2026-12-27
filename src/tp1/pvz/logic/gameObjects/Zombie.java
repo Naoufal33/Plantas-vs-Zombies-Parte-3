@@ -6,11 +6,11 @@ import tp1.pvz.view.Messages;
 
 public abstract class Zombie extends GameObject {
 
-	protected static final int DAMAGE = 1;
+	private static final int DAMAGE = 1;
 
-	protected int cyclesSinceLastMovement;
-	protected int speed;
-	protected boolean diedByExplosion;
+	private int cyclesSinceLastMovement;
+	private int speed;
+	private boolean diedByExplosion;
 
 	protected Zombie(Position position, GameWorld game, int health, int speed, String name, String symbol) {
 		super(game, position, health, name, symbol);

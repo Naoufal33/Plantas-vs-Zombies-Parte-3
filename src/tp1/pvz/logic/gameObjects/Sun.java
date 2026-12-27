@@ -23,14 +23,17 @@ public class Sun extends GameObject {
 	}
 
 	@Override
-	public int catchSun() {
-		this.health = 0; 
-		return SUNCOINS_VALUE; 
-	}
-	
-	@Override
 	public boolean isSolid() {
 		return false;
 	}
 
+	@Override 
+	public boolean catchObject() {
+		this.kill();
+		game.sunCaught(SUNCOINS_VALUE); 
+		return true;
+		
+	}
+	
+	
 }

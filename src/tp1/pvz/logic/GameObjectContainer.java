@@ -63,15 +63,15 @@ public class GameObjectContainer {
 
 	public String positionToString(Position pos) {
 		StringBuilder sb = new StringBuilder();
-		boolean sunAdded = false;
+		boolean nonSolidAdded = false;
 
 		for (GameObject o : gameObjects) {
 			if (o.isAlive() && o.isInPosition(pos)) {
 				if (!o.isSolid()) {
-					if (sunAdded) {
+					if (nonSolidAdded) {
 						continue;
 					}
-					sunAdded = true;
+					nonSolidAdded = true;
 				}
 				sb.append(o.getIcon());
 			}
@@ -79,13 +79,13 @@ public class GameObjectContainer {
 		return sb.toString();
 	}
 
-	public int catchSuns(Position pos) {
-		int cont = 0;
+	public boolean catchObject(Position pos) {
+		boolean caught = false; 
 		for (GameObject o : gameObjects) {
-			if (o.isAlive() && o.isInPosition(pos) && !o.isSolid()) {
-				cont += o.catchSun();
+			if (o.isAlive() && o.isInPosition(pos) && o.catchObject()) {
+				caught = true; 
 			}
 		}
-		return cont;
+		return caught;
 	}
 }

@@ -20,12 +20,11 @@ public abstract class GameObject implements GameItem {
 		this.symbol = symbol;
 	}
 
-	@Override
+	
 	public boolean isInPosition(Position position) {
 		return this.position.equals(position);
 	}
 
-	@Override
 	public boolean isAlive() {
 		return health > 0;
 	}
@@ -40,8 +39,11 @@ public abstract class GameObject implements GameItem {
 		return false;
 	}
 
-	public void receiveDamage(int damage) {
+	protected void receiveDamage(int damage) {
 		this.health = Math.max(0, this.health - damage);
+	}
+	protected void kill() {
+		this.health = 0; 
 	}
 
 	public Position getPosition() {
@@ -68,8 +70,8 @@ public abstract class GameObject implements GameItem {
 	public void onExit() {
 	}
 
-	public int catchSun() {
-		return 0;
+	public boolean catchObject() {
+		return false;
 	}
 
 	public boolean isSolid() {

@@ -55,7 +55,7 @@ public class ZombiesManager {
 	 * @return a random row.
 	 */
 	private int randomZombieRow() {
-		return rand.nextInt(Game.NUM_ROWS);
+		return rand.nextInt(GameWorld.NUM_ROWS);
 	}
 
 	public boolean addZombie() {
@@ -64,11 +64,7 @@ public class ZombiesManager {
 		return addZombie(row, type);
 	}
 
-	public boolean addZombie(int row) {
-		return addZombie(row, randomZombieType());
-	}
-
-	public boolean addZombie(int row, int type) {
+	private boolean addZombie(int row, int type) {
 		Position zombiePosition = Game.newZombiePosition(row);
 
 		boolean canAdd = this.remainingZombies > 0 && shouldAddZombie();

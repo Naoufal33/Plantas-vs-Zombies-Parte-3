@@ -9,8 +9,6 @@ import static utils.StringUtils.repeat;
 
 import java.util.Scanner;
 
-import tp1.pvz.exceptions.RecordException;
-import tp1.pvz.logic.Game;
 import tp1.pvz.logic.Position;
 import utils.StringUtils;
 
@@ -35,8 +33,6 @@ public class GamePrinter implements GameView {
 	private static final String CELL_BORDER_CHAR = "─";
 
 	private static final String VERTICAL_DELIMITER = "|";
-
-	private static final String NEW_LINE = System.lineSeparator();
 
 	private static final int MARGIN_SIZE = 2;
 
@@ -102,10 +98,6 @@ public class GamePrinter implements GameView {
 		System.out.println(str);
 	}
 
-	/**
-	 * Prints the message to be printed once the game has finished.
-	 * @throws RecordException 
-	 */
 	@Override
 	public void showEndMessage(){
 		StringBuilder buffer = new StringBuilder(Messages.GAME_OVER);
@@ -133,8 +125,9 @@ public class GamePrinter implements GameView {
 	@Override
 	public String[] getPrompt() {
 		System.out.print(PROMPT);
+		if(!scanner.hasNextLine()) return new String[] {""}; 
 		String line = scanner.nextLine();
-		String[] words = line.toLowerCase().trim().split("\\s+");
+		String[] words = line.trim().split("\\s+");
 
 		System.out.println(debug(line));
 

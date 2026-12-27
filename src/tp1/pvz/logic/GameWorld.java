@@ -26,5 +26,7 @@ public interface GameWorld {
 	public void addSun(Position pos);
 	
 	public void updateScore(int newScore); 
+	
+	public void sunCaught(int coins); 
 
 }

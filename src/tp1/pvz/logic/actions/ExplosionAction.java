@@ -4,38 +4,30 @@ import tp1.pvz.logic.GameWorld;
 import tp1.pvz.logic.Position;
 import tp1.pvz.logic.gameObjects.GameItem;
 
-public class ExplosionAction implements GameAction {
+public abstract class ExplosionAction implements GameAction {
 
 	private Position pos;
-	private int damage;
-	private boolean attacksZombie;
+	protected int damage;
 
-	private static final int SIZE = 8;
-
-	private static final int[] COL = { -1, 0, 1, -1, 1, -1, 0, 1 };
-	private static final int[] ROW = { -1, -1, -1, 0, 0, 1, 1, 1 };
-
-	public ExplosionAction(Position position, int damage, boolean attacksZombie) {
+	protected ExplosionAction(Position position, int damage) {
 		this.pos = position;
 		this.damage = damage;
-		this.attacksZombie = attacksZombie;
 	}
 
 	@Override
 	public void execute(GameWorld game) {
-		for (int i = 0; i < SIZE; i++) {
-			Position p = new Position(this.pos.row() + ROW[i], this.pos.col() + COL[i]);
-			if (game.isInsideBoard(p)) {
-				GameItem item = game.getGameItemInPosition(p);
-				if (item != null) {
-					if (attacksZombie) {
-						item.receiveExplosion(damage);
-					} else {
-						item.receiveZombieAttack(damage);
+		for (int dr = -1; dr <= 1; dr++) {
+			for(int dc = -1; dc <= 1; dc++) {
+				Position p = new Position(this.pos.row() + dr, this.pos.col() + dc);
+				if (game.isInsideBoard(p)) {
+					GameItem item = game.getGameItemInPosition(p);
+					if (item != null) {
+						attack(item); 
 					}
 				}
 			}
 		}
 	}
+	protected abstract void attack(GameItem item); 
 
 }

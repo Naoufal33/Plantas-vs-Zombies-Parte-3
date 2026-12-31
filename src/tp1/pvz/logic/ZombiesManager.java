@@ -3,7 +3,7 @@ package tp1.pvz.logic;
 import java.util.Random;
 
 import tp1.pvz.control.Level;
-import tp1.pvz.logic.gameObjects.*;
+import tp1.pvz.logic.gameObjects.Zombie;
 
 /**
  * Manages the full lifecycle of zombies for a game session.
@@ -17,7 +17,7 @@ import tp1.pvz.logic.gameObjects.*;
  */
 public class ZombiesManager {
 
-	private Game game;
+	private GameWorld game;
 
 	private Level level;
 
@@ -30,7 +30,7 @@ public class ZombiesManager {
 	private boolean zombiesArrived;
 
 	
-	public ZombiesManager(Game game, Level level, Random rand) {
+	public ZombiesManager(GameWorld game, Level level, Random rand) {
 		this.game = game;
 		this.level = level;
 		this.rand = rand;
@@ -65,13 +65,13 @@ public class ZombiesManager {
 	}
 
 	private boolean addZombie(int row, int type) {
-		Position zombiePosition = Game.newZombiePosition(row);
+		Position zombiePosition = new Position(row, GameWorld.NUM_COLS);
 
 		boolean canAdd = this.remainingZombies > 0 && shouldAddZombie();
 
 		if (canAdd) {
 			Zombie z = ZombieFactory.spawnZombie(type, game, zombiePosition);
-			game.addZombie(z);
+			game.addObject(z);
 			this.remainingZombies--;
 		}
 		return canAdd;

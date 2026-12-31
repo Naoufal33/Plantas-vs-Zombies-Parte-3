@@ -2,6 +2,7 @@ package tp1.pvz.logic;
 
 import tp1.pvz.logic.actions.GameAction;
 import tp1.pvz.logic.gameObjects.GameItem;
+import tp1.pvz.logic.gameObjects.GameObject;
 
 public interface GameWorld {
 
@@ -12,21 +13,22 @@ public interface GameWorld {
 
 	public boolean isInsideBoard(Position position);
 
-	public void generateCoins(int amount);
-
 	public GameItem getGameItemInPosition(Position position);
 
 	public void zombieDied();
 
 	public void zombieArrived();
-	
+
+	public void zombieAdded();
+
 	public void pushAction(GameAction gameAction);
-	
+
 	public void addSun();
-	public void addSun(Position pos);
+
+	public void updateScore(int newScore);
+
+	public void sunCaught(int coins);
 	
-	public void updateScore(int newScore); 
-	
-	public void sunCaught(int coins); 
+	public void addObject(GameObject obj); 
 
 }

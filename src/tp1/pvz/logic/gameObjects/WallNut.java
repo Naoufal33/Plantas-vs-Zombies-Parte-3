@@ -6,22 +6,21 @@ import tp1.pvz.view.Messages;
 
 public class WallNut extends Plant {
 	
-	public static final int COST = 50;
+	private static final int COST = 50;
 	private static final int DAMAGE = 0;
 	private static final int INITIAL_HEALTH = 10;
 
 	public WallNut(GameWorld game, Position pos) {
 		super(game, pos, INITIAL_HEALTH, Messages.WALL_NUT_NAME, Messages.WALL_NUT_SYMBOL,
-				Messages.WALL_NUT_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+				Messages.WALL_NUT_NAME_SHORTCUT, COST, DAMAGE);
 	}
 
 	public WallNut() {
-		super(null, null, 0, Messages.WALL_NUT_NAME, Messages.WALL_NUT_SYMBOL,
-				Messages.WALL_NUT_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+		this(null, null);
 	}
 
 	@Override
-	public Plant create(Position pos, GameWorld game) {
+	public Plant create(GameWorld game, Position pos) {
 		return new WallNut(game, pos); 
 	}
 

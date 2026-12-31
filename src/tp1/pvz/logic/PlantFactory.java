@@ -26,7 +26,7 @@ public class PlantFactory {
 	public static Plant spawnPlant(String plantName, GameWorld game, Position pos) {
 		for(Plant p: AVAILABLE_PLANTS) {
 			if(p.getName().equalsIgnoreCase(plantName) || p.getSymbol().equalsIgnoreCase(plantName) ) {
-				return p.create(pos, game); 
+				return p.create(game, pos); 
 			}
 		}
 		return null; 

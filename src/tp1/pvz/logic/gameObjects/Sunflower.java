@@ -6,25 +6,23 @@ import tp1.pvz.view.Messages;
 
 public class Sunflower extends Plant {
 
-	public static final int COST = 20;
+	private static final int COST = 20;
 	private static final int DAMAGE = 0;
-	private static final int GENERATED_SUNCOINS = 10;
 	private static final int INITIAL_HEALTH = 1;
 	private static final int COOLDOWN = 3;
 
 	private int cyclesSinceLastCoinGeneration;
 	private boolean justPlanted;
 
-	public Sunflower(Position position, GameWorld game) {
+	public Sunflower(GameWorld game, Position position) {
 		super(game, position, INITIAL_HEALTH, Messages.SUNFLOWER_NAME, Messages.SUNFLOWER_SYMBOL,
-				Messages.SUNFLOWER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+				Messages.SUNFLOWER_NAME_AND_SHORTCUT, COST, DAMAGE);
 		this.cyclesSinceLastCoinGeneration = 0;
 		this.justPlanted = true;
 	}
 
 	public Sunflower() {
-		super(null, null, 0, Messages.SUNFLOWER_NAME, Messages.SUNFLOWER_SYMBOL,
-				Messages.SUNFLOWER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+		this(null, null);
 	}
 
 	@Override
@@ -40,13 +38,9 @@ public class Sunflower extends Plant {
 		}
 	}
 
-	public static String shortName() {
-		return Messages.SUNFLOWER_NAME;
-	}
-
 	@Override
-	public Plant create(Position pos, GameWorld game) {
-		return new Sunflower(pos, game);
+	public Plant create(GameWorld game, Position pos) {
+		return new Sunflower(game, pos);
 	}
 
 }

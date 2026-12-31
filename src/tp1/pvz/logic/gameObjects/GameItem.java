@@ -7,6 +7,6 @@ public interface GameItem {
 	
 	public boolean receiveZombieAttack(int damage); 
 	
-	public boolean receiveExplosion(int damage); 
+	public boolean receivePlantExplosion(int damage); 
 
 }

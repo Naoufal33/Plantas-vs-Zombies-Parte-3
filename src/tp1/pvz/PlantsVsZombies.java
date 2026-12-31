@@ -6,6 +6,8 @@ import tp1.pvz.control.Controller;
 import tp1.pvz.control.Level;
 import tp1.pvz.exceptions.GameException;
 import tp1.pvz.logic.Game;
+import tp1.pvz.view.GamePrinter;
+import tp1.pvz.view.GameView;
 import tp1.pvz.view.Messages;
 
 /**
@@ -67,7 +69,8 @@ public class PlantsVsZombies {
 
 		try {
 			Game game = new Game(seed, level);
-			Controller controller = new Controller(game);
+			GameView view = new GamePrinter(game); 
+			Controller controller = new Controller(game, view);
 			controller.run();
 		}
 		catch(GameException e) {

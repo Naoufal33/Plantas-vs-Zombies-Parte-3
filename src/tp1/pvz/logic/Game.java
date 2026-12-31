@@ -8,8 +8,8 @@ import tp1.pvz.control.Level;
 import tp1.pvz.exceptions.RecordException;
 import tp1.pvz.logic.actions.GameAction;
 import tp1.pvz.logic.gameObjects.GameItem;
+import tp1.pvz.logic.gameObjects.GameObject;
 import tp1.pvz.logic.gameObjects.Plant;
-import tp1.pvz.logic.gameObjects.Sun;
 import tp1.pvz.logic.gameObjects.Zombie;
 import tp1.pvz.logic.record.FileRecordsManager;
 import tp1.pvz.logic.record.RecordsManager;
@@ -19,21 +19,19 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	private static final int INITIAL_COINS = 50;
 	private int cycles;
 	private int coins;
-	private Long longSeed;
+	private long longSeed;
 	private Random rand;
 	private boolean playerQuit;
 	private GameObjectContainer objects;
 	private ZombiesManager zombiesManager;
 	private Level level;
-	private int generatedSuns;
-	private int caughtSuns;
 	private boolean sunCaughtThisCycle;
 	private SunsManager sunsManager;
 	private Deque<GameAction> actions;
-	private RecordsManager recordsManager; 
-	private int score; 
+	private RecordsManager recordsManager;
+	private int score;
 
-	public Game(Long seed, Level level) throws RecordException{
+	public Game(long seed, Level level) throws RecordException {
 		this.longSeed = seed;
 		this.level = level;
 		this.rand = new Random(seed);
@@ -41,14 +39,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		this.coins = INITIAL_COINS;
 		this.objects = new GameObjectContainer();
 		this.zombiesManager = new ZombiesManager(this, level, rand);
-		this.sunsManager = new SunsManager(this);
-		this.generatedSuns = 0;
-		this.caughtSuns = 0;
+		this.sunsManager = new SunsManager(this, this.rand);
 		this.sunCaughtThisCycle = false;
 		this.actions = new ArrayDeque<>();
-		this.recordsManager = new FileRecordsManager(); 
+		this.recordsManager = new FileRecordsManager();
 		this.recordsManager.load();
-		this.score = 0;  
+		this.score = 0;
 
 	}
 
@@ -68,57 +64,52 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		return this.zombiesManager.getRemainingZombies();
 	}
 
+	@Override
 	public boolean hasGameFinished() {
 		return playerQuits() || playerWins() || zombiesManager.doZombiesReachedTheHouse();
 	}
 
-	public boolean playerWins(){
-		return zombiesManager.allZombiesWereKilled();	
+	public boolean playerWins() {
+		return zombiesManager.allZombiesWereKilled();
 	}
 
 	public boolean playerQuits() {
 		return this.playerQuit;
 	}
 
-	public void quit(){
+	public void quit() {
 		this.playerQuit = true;
 	}
 
 	public void update() {
 		this.sunCaughtThisCycle = false;
-		executePendingActions(); 
-		
+		executePendingActions();
+
 		this.zombiesManager.addZombie();
 		this.sunsManager.update();
-		
+
 		this.objects.update();
-		
-		boolean deadRemoved = true; 
-		while(deadRemoved || arePendingActions()) {
-			deadRemoved = this.objects.removeDead(); 
-			executePendingActions(); 
+
+		boolean deadRemoved = true;
+		while (deadRemoved || arePendingActions()) {
+			executePendingActions();
+			deadRemoved = this.objects.removeDead();
 		}
-		
+
 		this.cycles++;
 	}
 
 	public void reset() {
 		this.rand = new Random(this.longSeed);
 		this.cycles = 0;
-		this.generatedSuns = 0;
-		this.caughtSuns = 0;
 		this.sunCaughtThisCycle = false;
 		this.coins = INITIAL_COINS;
 		this.playerQuit = false;
 		this.objects = new GameObjectContainer();
 		this.zombiesManager = new ZombiesManager(this, this.level, this.rand);
-		this.sunsManager = new SunsManager(this);
-		this.actions = new ArrayDeque<>();  
-		this.score = 0; 
-	}
-
-	public void generateCoins(int amount) {
-		this.coins += amount;
+		this.sunsManager = new SunsManager(this, this.rand);
+		this.actions = new ArrayDeque<>();
+		this.score = 0;
 	}
 
 	private void buyWithCoins(int cost) {
@@ -127,10 +118,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	public boolean isEmpty(Position pos) {
 		return this.objects.isEmpty(pos);
-	}
-
-	public static Position newZombiePosition(int row) {
-		return new Position(row, NUM_COLS);
 	}
 
 	public boolean isInsideBoard(Position p) {
@@ -145,10 +132,10 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		}
 		return 0;
 	}
-	
+
 	@Override
 	public boolean isSunCaughtThisCycle() {
-	    return this.sunCaughtThisCycle;
+		return this.sunCaughtThisCycle;
 	}
 
 	@Override
@@ -187,11 +174,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		reset();
 	}
 
-	public void addZombie(Zombie z) {
-		this.objects.add(z);
-		this.zombiesManager.zombieAdded();
-	}
-
 	@Override
 	public void zombieDied() {
 		this.zombiesManager.zombieDead();
@@ -206,18 +188,19 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	@Override
 	public boolean isValidZombie(String zombieName) {
-		for(Zombie z: ZombieFactory.getAvailableZombies()) {
-			if(z.getName().equalsIgnoreCase(zombieName)|| z.getSymbol().equalsIgnoreCase(zombieName)) return true; 
+		for (Zombie z : ZombieFactory.getAvailableZombies()) {
+			if (z.getName().equalsIgnoreCase(zombieName) || z.getSymbol().equalsIgnoreCase(zombieName))
+				return true;
 		}
-		return false; 
+		return false;
 	}
 
 	@Override
 	public void addZombie(String zombieName, Position pos) {
-		if(isValidZombie(zombieName)) {
-			Zombie z = ZombieFactory.spawnZombie(zombieName, this, pos); 
+		if (isValidZombie(zombieName)) {
+			Zombie z = ZombieFactory.spawnZombie(zombieName, this, pos);
 			if (z != null) {
-				addZombie(z);
+				addObject(z);
 			}
 		}
 	}
@@ -242,68 +225,73 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	public void pushAction(GameAction gameAction) {
 		this.actions.addLast(gameAction);
 	}
-	
+
 	private boolean arePendingActions() {
-		return !this.actions.isEmpty(); 
-	} 
-	
+		return !this.actions.isEmpty();
+	}
+
 	private void executePendingActions() {
-		while(!this.actions.isEmpty()) {
-			GameAction action = actions.removeFirst(); 
+		while (!this.actions.isEmpty()) {
+			GameAction action = actions.removeFirst();
 			action.execute(this);
 		}
 	}
 
 	@Override
 	public void addSun() {
-		int row = rand.nextInt(NUM_ROWS);
-		int col = rand.nextInt(NUM_COLS);
-		addSun(new Position(row, col));
-	}
-
-	@Override
-	public void addSun(Position pos) {
-		objects.add(new Sun(this, pos));
-		generatedSuns++;
+		this.sunsManager.addSun(); 
 	}
 
 	@Override
 	public int getGeneratedSuns() {
-		return generatedSuns;
+		return this.sunsManager.getGeneratedSuns(); 
 	}
 
 	@Override
 	public int getCaughtSuns() {
-		return caughtSuns;
+		return this.sunsManager.getCaughtSuns(); 
 	}
-	
+
 	public void updateScore(int newScore) {
-		score+=newScore; 
+		score += newScore;
 	}
 
 	@Override
 	public int getScore() {
-		return score; 
+		return score;
 	}
 
 	@Override
 	public int getRecord() {
-		return recordsManager.getRecord(level); 
+		return recordsManager.getRecord(level);
 	}
-	
+
+	@Override
 	public void updateRecord() throws RecordException {
-	    recordsManager.updateRecord(this.level, this.score);
+		recordsManager.updateRecord(this.level, this.score);
 	}
 
 	@Override
 	public Level getLevel() {
-		return this.level; 
+		return this.level;
 	}
 
-	@Override 
+	@Override
 	public void sunCaught(int coins) {
-		this.coins += coins; 
-		this.caughtSuns++; 
+		this.coins += coins;
+		this.sunsManager.sunCaught();
 		this.sunCaughtThisCycle = true;
+	}
+
+	@Override
+	public void zombieAdded() {
+		this.zombiesManager.zombieAdded();
+
+	}
+
+	@Override
+	public void addObject(GameObject obj) {
+		this.objects.add(obj);
+		
 	}
 }

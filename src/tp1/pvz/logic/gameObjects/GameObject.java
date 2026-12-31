@@ -77,7 +77,8 @@ public abstract class GameObject implements GameItem {
 	public boolean isSolid() {
 		return true;
 	}
-	public boolean receiveExplosion(int damage) {
+	@Override
+	public boolean receivePlantExplosion(int damage) {
 		return false; 
 	}
 

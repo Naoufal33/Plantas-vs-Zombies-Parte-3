@@ -3,21 +3,19 @@ package tp1.pvz.control;
 import tp1.pvz.control.commands.Command;
 import tp1.pvz.exceptions.GameException;
 import tp1.pvz.exceptions.RecordException;
-import tp1.pvz.logic.Game;
 import tp1.pvz.logic.GameModel;
-import tp1.pvz.view.GamePrinter;
 import tp1.pvz.view.GameView;
 
 /**
  * Input/output coordinator of the game (the C in MVC).
  */
 public class Controller {
-	private final Game game;
+	private final GameModel game;
 	private final GameView view;
 
-	public Controller(Game game) {
+	public Controller(GameModel game, GameView view) {
 		this.game = game;
-		this.view = new GamePrinter(game);
+		this.view = view;
 	}
 
 	/**
@@ -29,9 +27,9 @@ public class Controller {
 			String[] words = view.getPrompt();
 			try {
 				Command command = Command.parse(words);
-				if (command != null) {
-					command.execute(game, view);
-				}
+
+				command.execute(game, view);
+
 			} catch (GameException e) {
 				view.showError(e.getMessage());
 			}

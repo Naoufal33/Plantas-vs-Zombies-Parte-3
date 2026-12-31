@@ -1,6 +1,7 @@
 package tp1.pvz.logic;
 
 import tp1.pvz.control.Level;
+import tp1.pvz.exceptions.RecordException;
 
 public interface GameModel {
 	void reset();
@@ -33,4 +34,7 @@ public interface GameModel {
 	Level getLevel(); 
 	
 	boolean isSunCaughtThisCycle();
+	
+	boolean hasGameFinished();
+	void updateRecord() throws RecordException; 
 }

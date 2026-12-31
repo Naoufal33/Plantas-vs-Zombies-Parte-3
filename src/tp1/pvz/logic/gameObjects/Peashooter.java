@@ -6,18 +6,17 @@ import tp1.pvz.view.Messages;
 
 public class Peashooter extends Plant {
 
-	public static final int COST = 50;
+	private static final int COST = 50;
 	private static final int DAMAGE = 1;
 	private static final int INITIAL_HEALTH = 3;
 
-	public Peashooter(Position position, GameWorld game) {
+	public Peashooter(GameWorld game, Position position) {
 		super(game, position, INITIAL_HEALTH, Messages.PEASHOOTER_NAME, Messages.PEASHOOTER_SYMBOL,
-				Messages.PEASHOOTER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+				Messages.PEASHOOTER_NAME_AND_SHORTCUT, COST, DAMAGE);
 	}
 
 	public Peashooter() {
-		super(null, null, 0, Messages.PEASHOOTER_NAME, Messages.PEASHOOTER_SYMBOL,
-				Messages.PEASHOOTER_DESCRIPTION, COST, DAMAGE, INITIAL_HEALTH);
+		this(null, null); 
 	}
 
 	@Override
@@ -38,13 +37,8 @@ public class Peashooter extends Plant {
 		}
 	}
 
-	public static String shortName() {
-		return Messages.PEASHOOTER_NAME;
-	}
-
-
 	@Override
-	public Plant create(Position pos, GameWorld game) {
-		return new Peashooter(pos, game);
+	public Plant create(GameWorld game, Position pos) {
+		return new Peashooter(game, pos);
 	}
 }

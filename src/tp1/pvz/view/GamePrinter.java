@@ -2,7 +2,6 @@ package tp1.pvz.view;
 
 import static tp1.pvz.view.Messages.PROMPT;
 import tp1.pvz.logic.GameStatus;
-import tp1.pvz.logic.GameWorld;
 import static tp1.pvz.view.Messages.debug;
 import static tp1.pvz.view.Messages.error;
 import static utils.StringUtils.repeat;
@@ -22,7 +21,7 @@ import utils.StringUtils;
  * zombie win outcomes.
  *
  * <p>
- * This class is read-only with respect to {@link Game}: it queries game state
+ * This class is read-only with respect to {@link GameStatus}: it queries game state
  * through the public API and never modifies it. All string literals and format
  * templates are sourced from {@link Messages}.
  */
@@ -42,9 +41,9 @@ public class GamePrinter implements GameView {
 
 	private static final String CELL_BORDER = repeat(CELL_BORDER_CHAR, CELL_SIZE);
 
-	private static final String ROW_BORDER = SPACE + repeat(CELL_BORDER + SPACE, GameWorld.NUM_COLS);
+	private final String rowBorder; 
 
-	private static final String INDENTED_ROW_BORDER = String.format("%n%s%s%n", MARGIN, ROW_BORDER);
+	private final String indentedRowBorder; 
 
 	private GameStatus game;
 	private Scanner scanner;
@@ -52,6 +51,9 @@ public class GamePrinter implements GameView {
 	public GamePrinter(GameStatus game) {
 		this.game = game;
 		this.scanner = new Scanner(System.in);
+		
+		this.rowBorder = SPACE + repeat(CELL_BORDER + SPACE, game.getNumCols());
+		this.indentedRowBorder = String.format("%n%s%s%n", MARGIN, rowBorder);
 	}
 
 	/**
@@ -84,15 +86,15 @@ public class GamePrinter implements GameView {
 		str.append(getInfo());
 
 		// Paint game board
-		str.append(INDENTED_ROW_BORDER);
+		str.append(this.indentedRowBorder);
 
 		
-		for (int row = 0; row < GameWorld.NUM_ROWS; row++) {
+		for (int row = 0; row < game.getNumRows(); row++) {
 		    str.append(MARGIN).append(VERTICAL_DELIMITER);
-		    for (int col = 0; col < GameWorld.NUM_COLS; col++) {
+		    for (int col = 0; col < game.getNumCols(); col++) {
 		        str.append(StringUtils.centre(game.positionToString(new Position(row, col)).trim(), CELL_SIZE)).append(VERTICAL_DELIMITER);
 		    }
-		    str.append(INDENTED_ROW_BORDER);
+		    str.append(this.indentedRowBorder);
 		}
 
 		System.out.println(str);

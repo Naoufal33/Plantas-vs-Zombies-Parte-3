@@ -14,7 +14,7 @@ import tp1.pvz.view.Messages;
  * Application entry point.
  *
  * <p>Parses command-line arguments (difficulty level and optional random seed),
- * constructs the MVC triad ({@link Game}, {@link Controller}, {@link java.util.Scanner}),
+ * constructs the MVC triad ({@link Game}, {@link Controller}, {@link GameView}),
  * and hands control to the controller. All argument-validation errors are reported
  * here and terminate the process before any game state is created.
  */

@@ -18,5 +18,9 @@ public interface GameStatus {
 	public int getCaughtSuns();
 	
 	public int getScore(); 
+	
+	public int getNumRows();
+	
+	public int getNumCols();
 
 }

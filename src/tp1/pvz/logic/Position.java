@@ -20,16 +20,10 @@ public class Position {
 		return col;
 	}
 
-	public boolean isHorizontallyAligned(Position p) {
-		return row == p.row();
-	}
 
-	public boolean isVerticallyAligned(Position p) {
-		return col == p.col();
-	}
 	@Override
 	public String toString() {
-		return "(" + this.row + "," + this.col +")";  
+		return "(" + this.col + "," + this.row +")";  
 	}
 	@Override
 	public boolean equals(Object o) {
@@ -45,8 +39,5 @@ public class Position {
 	public Position left() {
 		return new Position(this.row(), this.col-1);
 	}
-	public Position right() {
-		return new Position(this.row(), this.col+1);
-	}
-
+	
 }

@@ -14,7 +14,7 @@ import tp1.pvz.logic.gameObjects.Zombie;
 import tp1.pvz.logic.record.FileRecordsManager;
 import tp1.pvz.logic.record.RecordsManager;
 
-public class Game implements GameStatus, GameWorld, GameModel {
+public final class Game implements GameStatus, GameWorld, GameModel {
 
 	private static final int INITIAL_COINS = 50;
 	private int cycles;
@@ -293,5 +293,15 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	public void addObject(GameObject obj) {
 		this.objects.add(obj);
 		
+	}
+
+	@Override
+	public int getNumRows() {
+		return NUM_ROWS; 
+	}
+
+	@Override
+	public int getNumCols() {
+		return NUM_COLS; 
 	}
 }

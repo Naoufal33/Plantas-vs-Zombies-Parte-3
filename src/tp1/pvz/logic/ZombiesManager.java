@@ -11,8 +11,7 @@ import tp1.pvz.logic.gameObjects.Zombie;
  * <p>
  * Responsibilities: deciding each cycle whether to spawn a new zombie
  * (probabilistically, subject to the remaining quota from {@link Level}),
- * delegating per-cycle updates and dead-removal to the underlying
- * {@link ZombieList}, and answering win/loss queries
+ * delegating per-cycle updates and dead-removal to the underlying, and answering win/loss queries
  *
  */
 public class ZombiesManager {
